@@ -1,0 +1,22 @@
+# Workflow outputs
+/results/
+/logs/
+/resources/bowtie2_index/
+.snakemake/
+
+# Test outputs (the test data itself is versioned)
+.test/results/
+.test/logs/
+.test/resources/
+
+# Input data (except the bundled test dataset)
+/data/
+*.bam
+*.bai
+*.sam
+
+# Misc
+__pycache__/
+.Rhistory
+.RData
+.DS_Store

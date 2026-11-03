@@ -1,0 +1,28 @@
+"""
+CUT&RUN processing with greenlist normalization.
+
+Raw paired-end FASTQ -> QC -> trimming -> Bowtie2 alignment -> fragments
+-> greenlist size factors (median-of-ratios) -> normalized bedGraph / bigWig
+-> SEACR peaks -> FRiP, sample correlation and a MultiQC report.
+"""
+
+from snakemake.utils import min_version
+
+min_version("8.0")
+
+
+configfile: "config/config.yaml"
+
+
+include: "rules/common.smk"
+include: "rules/qc.smk"
+include: "rules/trim.smk"
+include: "rules/align.smk"
+include: "rules/fragments.smk"
+include: "rules/normalize.smk"
+include: "rules/peaks.smk"
+
+
+rule all:
+    input:
+        all_outputs(),

@@ -1,0 +1,6 @@
+sample	condition	norm_group	control	fq1	fq2
+CTL_A	CTL	A	IgG_A	data/CTL_A_1.fq.gz	data/CTL_A_2.fq.gz
+FA_A	FA	A	IgG_A	data/FA_A_1.fq.gz	data/FA_A_2.fq.gz
+IgG_A	IgG	A	-	data/IgG_A_1.fq.gz	data/IgG_A_2.fq.gz
+CTL_B	CTL	B	-	data/CTL_B_1.fq.gz	data/CTL_B_2.fq.gz
+FA_B	FA	B	-	data/FA_B_1.fq.gz	data/FA_B_2.fq.gz

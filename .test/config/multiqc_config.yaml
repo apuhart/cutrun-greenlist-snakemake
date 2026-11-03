@@ -1,0 +1,18 @@
+title: "CUT&RUN — greenlist pipeline"
+intro_text: "Quality control of raw reads, trimming, alignment, duplicates, fragment sizes, greenlist normalization and peak enrichment."
+
+module_order:
+  - fastqc
+  - cutadapt
+  - bowtie2
+  - samtools
+
+# Pipeline-specific sections first, right after General Statistics
+report_section_order:
+  greenlist_size_factors:
+    order: 1000
+  frip:
+    order: 990
+
+extra_fn_clean_exts:
+  - ".stats"

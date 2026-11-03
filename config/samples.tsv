@@ -1,0 +1,5 @@
+sample	condition	norm_group	control	fq1	fq2
+CTL_512	CTL	512	-	/media/apuhart/29d1a4b7-162b-4f05-8e38-da1c77381ffc/SSD_Peio/GITHUB/CutRun/data/CTL_512_1.fq.gz	/media/apuhart/29d1a4b7-162b-4f05-8e38-da1c77381ffc/SSD_Peio/GITHUB/CutRun/data/CTL_512_2.fq.gz
+FA_512	FA	512	-	/media/apuhart/29d1a4b7-162b-4f05-8e38-da1c77381ffc/SSD_Peio/GITHUB/CutRun/data/FA_512_1.fq.gz	/media/apuhart/29d1a4b7-162b-4f05-8e38-da1c77381ffc/SSD_Peio/GITHUB/CutRun/data/FA_512_2.fq.gz
+CTL_512B	CTL	512B	-	/media/apuhart/29d1a4b7-162b-4f05-8e38-da1c77381ffc/SSD_Peio/GITHUB/CutRun/data/CTL_512B_1.fq.gz	/media/apuhart/29d1a4b7-162b-4f05-8e38-da1c77381ffc/SSD_Peio/GITHUB/CutRun/data/CTL_512B_2.fq.gz
+FA_512B	FA	512B	-	/media/apuhart/29d1a4b7-162b-4f05-8e38-da1c77381ffc/SSD_Peio/GITHUB/CutRun/data/FA_512B_1.fq.gz	/media/apuhart/29d1a4b7-162b-4f05-8e38-da1c77381ffc/SSD_Peio/GITHUB/CutRun/data/FA_512B_2.fq.gz

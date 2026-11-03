@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: snakemake
+          create-args: >-
+            -c conda-forge -c bioconda
+            snakemake-minimal=8.30 pandas
+          cache-environment: true
+      - name: Snakemake lint
+        shell: bash -el {0}
+        run: snakemake --lint --directory .test --snakefile workflow/Snakefile
+
+  test:
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: snakemake
+          create-args: >-
+            -c conda-forge -c bioconda
+            snakemake-minimal=8.30 pandas mamba
+          cache-environment: true
+      - name: Run the pipeline on the test dataset
+        shell: bash -el {0}
+        run: |
+          snakemake --directory .test --snakefile workflow/Snakefile \
+            --use-conda --conda-frontend mamba --cores 4 --printshellcmds
+      - name: Check outputs
+        shell: bash -el {0}
+        run: python .test/check_outputs.py
+      - name: Upload MultiQC report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            .test/results/qc/
+            .test/results/normalization/size_factors.tsv
+            .test/logs/
